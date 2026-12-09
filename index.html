@@ -564,7 +564,7 @@ function days(){var t=T[L()],now=new Date(),h="",cur=q("tday"),c=0,slot=q("slot"
   var id="td"+i,val=(i===0?t.today:i===1?t.tom:t.dd[w])+" "+d.getDate()+"/"+(d.getMonth()+1);
   h+='<div class="opt"><input type="radio" name="tday" id="'+id+'" value="'+i+'" data-l="'+val+'" data-y="'+d.getFullYear()+'" data-m="'+d.getMonth()+'" data-dd="'+d.getDate()+'" data-w="'+w+'"'+(String(i)===cur?" checked":"")+'><label for="'+id+'"><small>'+(i===0?t.today:i===1?t.tom:t.dd[w])+'</small><b>'+d.getDate()+'</b><small>'+(d.getMonth()+1)+'</small></label></div>';c++}
  $("days").innerHTML=h}
-wz.addEventListener("change",function(e){if(e.target.name==="slot")days();$("err").classList.remove("on");if(e.target.name==="goal"||e.target.name==="plan"){setTimeout(function(){if(step<3)go(step+1)},260)}});
+wz.addEventListener("change",function(e){if(e.target.name==="slot")days();if(e.target.type==="radio"||e.target.type==="checkbox")$("err").classList.remove("on");if(e.target.name==="goal"||e.target.name==="plan"){setTimeout(function(){if(step<3)go(step+1)},260)}});
 function show(){wz.querySelectorAll(".step").forEach(function(s){s.classList.toggle("on",+s.dataset.s===step)});$("wzbar").style.width=Math.min(step,4)*25+"%";
  [].forEach.call($("wzst").children,function(s,i){s.classList.toggle("on",i<step)});$("prev").style.display=step>1&&step<5?"":"none";$("wznav").style.display=step===5?"none":"";$("next").style.display=step===4?"none":"";$("send").style.display=step===4?"":"none";if(step===4)build();
  var t=T[L()],nx=$("next");nx.querySelector(".l-es").textContent=step===4?T.es.send:T.es.next;nx.querySelector(".l-en").textContent=step===4?T.en.send:T.en.next}
@@ -574,7 +574,7 @@ function valid(){var t=T[L()];if(step===1&&!q("goal")){err(t.e1);return false}if
 function go(n){step=n;$("err").classList.remove("on");show();var top=wz.getBoundingClientRect().top;if(top<70||top>innerHeight*.6)wz.scrollIntoView({behavior:"smooth",block:"start"})}
 $("next").addEventListener("click",function(){if(!valid())return;if(step<4)go(step+1)});
 $("send").addEventListener("click",function(e){if(!valid()){e.preventDefault();return}build();setTimeout(function(){go(5);confetti()},150)});
-wz.addEventListener("input",build);wz.addEventListener("change",build);
+wz.addEventListener("input",function(){$("err").classList.remove("on");build()});wz.addEventListener("change",build);
 $("prev").addEventListener("click",function(){if(step>1)go(step-1)});
 function build(){var t=T[L()],di=wz.querySelector("input[name=tday]:checked");if(!di||!q("goal")||!q("plan")||!q("slot"))return;var o={n:$("fn").value.trim(),p:$("fp").value.trim(),g:t.goal[+q("goal")],pl:t.plan[q("plan")],d:di.dataset.l,s:t.slot[q("slot")],l:t.lvl[+q("lvl")]};
  var msg=t.msg(o),u="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
